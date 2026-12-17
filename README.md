@@ -13,6 +13,8 @@ This repository documents what I have learned so far during my IBM Cloud interns
   - [1. Speech to Text](#1-speech-to-text)
   - [2. Text to Speech](#2-text-to-speech)
 - [Day 2: IBM Cloudant](#day-2-ibm-cloudant)
+  - [How to Create a Cloudant Instance](#how-to-create-a-cloudant-instance)
+  - [How to Create a Database and Document](#how-to-create-a-database-and-document)
 - [Key Takeaways](#key-takeaways)
 - [Security Notes](#security-notes)
 
@@ -79,6 +81,30 @@ curl -X POST -u "apikey:{apikey}" \
 IBM Cloudant is a fully managed **NoSQL document database** on IBM Cloud. It stores data as **JSON documents** and is accessible over an HTTP API, which makes it a good fit for web and mobile applications.
 
 **What I did:** Created a Cloudant instance, created a database, and added a JSON document containing my own profile information.
+
+### How to Create a Cloudant Instance
+
+1. **Log in** to the [IBM Cloud console](https://cloud.ibm.com).
+2. Click **Catalog** in the top navigation bar.
+3. In the search box, type **Cloudant** and select the **Cloudant** service from the results.
+4. On the service creation page, configure the instance:
+   - **Region:** Choose the location closest to you (I used Sydney, `au-syd`, to match my other services).
+   - **Plan:** Select a plan. The free **Lite** plan, where available, is enough for learning and testing.
+   - **Instance name:** Give it a meaningful name, for example `cloudant-internship`.
+   - **Authentication method:** Choose **IAM** (recommended) or **IAM and legacy credentials**.
+5. Review the summary and click **Create**.
+6. Wait for the instance to be provisioned. It will then appear in your **Resource list** under *Databases*.
+7. Open the instance and go to **Service credentials** to create credentials (API key and URL) if you want to connect to it from code or `curl`.
+8. Click **Launch Dashboard** to open the Cloudant dashboard, where you manage databases and documents.
+
+### How to Create a Database and Document
+
+1. In the Cloudant dashboard, open the **Databases** tab.
+2. Click **Create Database** (top right).
+3. Enter a database name (lowercase letters, digits, and some symbols such as `_` and `-` are allowed, and it must start with a letter), choose **Non-partitioned**, and click **Create**.
+4. Open the new database and click **Create Document** (or the **+** button next to *All Documents*).
+5. Replace the default content with your JSON document, then click **Create Document** to save it.
+6. The document now appears in the **All Documents** list, and Cloudant adds the `_id` and `_rev` fields automatically.
 
 ### Document created
 
