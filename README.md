@@ -1,4 +1,4 @@
-# IBM Cloud Internship: Learning Journal
+# IBM Cloud Internship: Learning 
 
 **Intern:** Rajat Kumar Singh
 **Focus:** IBM Cloud (Watson AI services and Cloudant NoSQL database)
