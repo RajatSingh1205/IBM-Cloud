@@ -15,6 +15,11 @@ This repository documents what I have learned so far during my IBM Cloud interns
 - [Day 2: IBM Cloudant](#day-2-ibm-cloudant)
   - [How to Create a Cloudant Instance](#how-to-create-a-cloudant-instance)
   - [How to Create a Database and Document](#how-to-create-a-database-and-document)
+- [Day 3: Cloudant REST API with Postman](#day-3-cloudant-rest-api-with-postman)
+  - [1. Get Token](#1-get-token)
+  - [2. Get All Documents](#2-get-all-documents)
+  - [3. Get a Document](#3-get-a-document)
+  - [4. Post a Document](#4-post-a-document)
 - [Key Takeaways](#key-takeaways)
 - [Security Notes](#security-notes)
 
@@ -142,19 +147,92 @@ Unlike a relational (SQL) database, Cloudant does not require a fixed schema. Ea
 
 ---
 
+## Day 3: Cloudant REST API with Postman
+
+On Day 3 I used **Postman** to work with my Cloudant database over its HTTP API. I grouped the requests in a collection named **IBM cloudant**.
+
+| Request | Method | Purpose |
+|---------|--------|---------|
+| Get token | `POST` | Exchange an API key for an IAM access token |
+| Get all documents | `GET` | List every document in the database |
+| Get a document | `GET` | Fetch one document by its ID |
+| post a doc | `POST` | Add a new document |
+
+The database used is `rajat_singh_1205`. In the URLs below, `{host}` is the Cloudant host name, and `{username}` and `{password}` come from **Service credentials**.
+
+### 1. Get Token
+
+```
+POST https://iam.cloud.ibm.com/identity/token
+```
+
+**Header:** `Content-Type: application/x-www-form-urlencoded`
+
+**Body** (`x-www-form-urlencoded`):
+
+| Key | Value |
+|-----|-------|
+| `grant_type` | `urn:ibm:params:oauth:grant-type:apikey` |
+| `apikey` | `{apikey}` |
+
+The response contains an `access_token`, which is temporary and is sent as `Authorization: Bearer {access_token}`.
+
+### 2. Get All Documents
+
+```
+GET https://{username}:{password}@{host}/rajat_singh_1205/_all_docs?include_docs=true
+```
+
+`_all_docs` lists the documents, and `include_docs=true` returns their full contents instead of only the IDs and revisions.
+
+### 3. Get a Document
+
+```
+GET https://{username}:{password}@{host}/rajat_singh_1205/rajat001
+```
+
+`rajat001` is the `_id` of the document being fetched.
+
+### 4. Post a Document
+
+```
+POST https://{host}/rajat_singh_1205
+```
+
+**Headers:**
+
+- `Authorization: Bearer {access_token}`
+- `Content-Type: application/json`
+
+**Example body:**
+
+```json
+{
+  "name": "Sample User",
+  "subject": "Cloud",
+  "isActive": true
+}
+```
+
+Cloudant generates an `_id` if none is supplied, and responds with the new document's `id` and `rev`.
+
+---
+
 ## Key Takeaways
 
-- IBM Cloud services are consumed through **REST APIs**, so they can be tested with simple `curl` commands.
+- IBM Cloud services are consumed through **REST APIs**, so they can be tested with `curl` or Postman.
 - **Speech to Text** and **Text to Speech** are Watson AI services that convert between audio and text.
-- Authentication uses an **API key** plus a **service URL** specific to each service instance and region.
+- Authentication uses service credentials, such as an **API key** plus a **service URL** specific to each instance and region.
+- An IAM **access token** can be used in place of sending a username and password with each request.
 - **Cloudant** stores flexible JSON documents, supporting nested objects and arrays without a fixed schema.
 
 ---
 
 ## Security Notes
 
-- Replace `{apikey}`, `{url}`, and `{path_to_file}` with your own values when running the commands. The placeholders above are intentionally left unfilled.
-- **Never commit real API keys to GitHub or share them publicly.** If a key is ever exposed, regenerate it from the IBM Cloud dashboard.
+- Replace placeholders such as `{apikey}`, `{url}`, `{host}`, and `{path_to_file}` with your own values. The placeholders above are intentionally left unfilled.
+- **Never commit real API keys, passwords, or tokens to GitHub or share them publicly.** This includes credentials embedded in URLs. If one is exposed, delete that credential in the IBM Cloud dashboard and create a new one.
+- Check exported Postman collections for credentials before committing them.
 
 ---
 
